@@ -8,23 +8,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: freundlich und klar, eine Spielwerkstatt für Klasse 6–8
-   IDEA: die Blaupause eines Hauses, auf der man ein Netz verkabelt
+   IDEA: die Blaupause eines Hauses oder einer Schule, auf der man ein Netz verkabelt
    PICTURE: das Spielfeld selbst – Grundriss, Geräte, Kabel, Funkkreise, Paket
    COLOUR and TYPE: Navy-Blaupause, Gelb für Netzgeräte, Cyan für Kabel, Rot fürs Paket; Red Hat Display/Text
-   LAYOUT: Kopf mit Levels; links Geräte, Mitte Plan, rechts Auftrag; unter 900px gestapelt */
+   LAYOUT: Kopf mit Levelleiste; links Geräte, Mitte Plan, rechts Auftrag; unter 900px gestapelt */
 :root{color-scheme:dark;--bg:#0b1433;--pane:#131f4a;--line:#2a3a75;--ink:#eef2ff;--mut:#a9b8e6;--y:#f7e463;--c:#4fc1c6;--r:#e8452c;--b:#3b4fd8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:14px max(3vw,14px);border-bottom:1px solid var(--line)}
-h1{font:800 30px/1.05 "Red Hat Display",system-ui,sans-serif;margin:0}
+header{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:26px max(3vw,14px) 12px;border-bottom:1px solid var(--line)}
+.brand{position:absolute;top:6px;right:max(3vw,14px);font:700 12px/1 "Red Hat Display",sans-serif;color:var(--mut);letter-spacing:.02em}.brand b{color:var(--y);font-weight:800}
+h1{font:800 28px/1.05 "Red Hat Display",system-ui,sans-serif;margin:0}
 h1 span{color:var(--y)}
-.lv{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+#lname{font:700 18px "Red Hat Display",sans-serif;color:var(--mut)}
+.lv{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
 button{font:inherit;color:inherit;background:var(--pane);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 button.on{background:var(--y);color:var(--bg);border-color:var(--y);font-weight:700}
-.lv button{text-align:left;line-height:1.2}
-.lv small{display:block;font-size:13px;color:var(--mut)}.lv .on small{color:#4a4710}
-main{display:grid;grid-template-columns:180px minmax(0,1fr) 270px;gap:14px;padding:14px max(3vw,14px)}
+.lv button{width:48px;padding:4px 0;line-height:1.1;font-weight:700}
+.lv small{display:block;font-size:11px;color:var(--y);letter-spacing:-1px;min-height:12px}.lv .on small{color:#6b5d00}
+.lv .test{width:auto;padding:4px 12px}
+main{display:grid;grid-template-columns:180px minmax(0,1fr) 280px;gap:14px;padding:14px max(3vw,14px)}
 .pal,.side{background:var(--pane);border:1px solid var(--line);border-radius:16px;padding:12px;align-self:start}
 .pal{display:flex;flex-direction:column;gap:8px}
 h2{font:700 14px "Red Hat Display",sans-serif;color:var(--mut);margin:4px 0}
@@ -33,33 +36,58 @@ h2{font:700 14px "Red Hat Display",sans-serif;color:var(--mut);margin:4px 0}
 .cnt{margin-left:auto;font-size:13px;color:var(--mut)}.on .cnt{color:#4a4710}
 .pal p{margin:0;color:var(--mut);font-size:15px}
 .board{position:relative;background:#0e1a42;border:1px solid var(--line);border-radius:16px;overflow:hidden;aspect-ratio:5/3}
-.board svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.board>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.board.free{aspect-ratio:auto;min-height:380px;overflow:visible}
 .hint{min-height:50px;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--pane);border:1px solid var(--line);color:var(--mut)}
 .hint.bad{border-color:var(--r);color:#ffd8cf}.hint.good{border-color:var(--c);color:#d8fcfd}
 .task{background:#fff6b8;color:#2b2700;border-radius:12px;padding:12px 14px;margin-bottom:12px}
 .task b{font-family:"Red Hat Display",sans-serif;display:block;font-size:18px}
 ul.t{list-style:none;padding:0;margin:0 0 12px}
-ul.t li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+ul.t li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.3}
 .st{width:24px;height:24px;border-radius:50%;border:2px solid var(--mut);flex:none;display:grid;place-items:center;font-size:14px;font-weight:700}
-.st.ok{background:var(--c);border-color:var(--c);color:var(--bg)}.st.no{background:var(--r);border-color:var(--r);color:#fff}
+.st.ok{background:var(--c);border-color:var(--c);color:var(--bg)}.st.no{background:var(--r);border-color:var(--r);color:#fff}.st.done{background:var(--mut);border-color:var(--mut)}
 .go{width:100%;background:var(--r);border-color:var(--r);font-weight:700;font-size:18px;color:#fff}
 .info{margin-top:12px;font-size:15px;color:var(--mut)}.info b{color:var(--ink)}
 .win{border:2px solid var(--y);border-radius:12px;padding:12px 14px;margin-top:12px}
 .win ul{margin:6px 0 12px;padding-left:20px}
 .stars{font:800 30px "Red Hat Display",sans-serif;color:var(--y);letter-spacing:4px}
-.quiz{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3vw,28px);padding:clamp(14px,3vw,36px)}
-.q{font:800 clamp(22px,3vw,34px)/1.15 "Red Hat Display",sans-serif;text-wrap:balance;margin:0}
-.cables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,18px)}
-.cables button{background:#16245a;padding:10px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.cables svg{width:100%;max-height:120px}
-.cables .ok{border:3px solid var(--c)}.cables .no{border:3px solid var(--r)}
+.quiz{display:flex;flex-direction:column;gap:18px;padding:clamp(16px,3vw,32px)}
+.qn{margin:0;color:var(--mut);font-weight:700}
+.q{font:800 clamp(22px,2.8vw,32px)/1.15 "Red Hat Display",sans-serif;text-wrap:balance;margin:0}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.cable{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{background:#16245a;border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;font-weight:700;font-size:17px;text-align:center}
+.opt svg.pl{width:100%;height:auto;max-height:110px;display:block}
+.opt svg.ic{width:40px;height:40px}
+.opt.ok{border:3px solid var(--c);background:#103b4a}.opt.no{border:3px solid var(--r);background:#3d1a2a}.opt.sel{border:3px solid var(--y);background:#3a3a1e}
+label{font-weight:700}
+input{font:inherit;font-size:18px;color:var(--ink);background:#16245a;border:1px solid var(--line);border-radius:12px;min-height:48px;padding:8px 14px;width:100%;max-width:420px;-webkit-user-select:text;user-select:text}
+.err{color:#ff9c86;font-size:15px;min-height:20px;margin:0}
+.res{padding:clamp(16px,3vw,32px)}
+.score{font:800 clamp(34px,5vw,52px)/1 "Red Hat Display",sans-serif;color:var(--y);margin:14px 0 8px}
+.bar{height:14px;border-radius:7px;background:#16245a;overflow:hidden;max-width:480px}.bar i{display:block;height:100%;background:var(--c)}
+.res ul{padding-left:20px}.res li{margin-bottom:8px}
+.intro{display:flex;flex-direction:column}
+.stage{position:relative;border-bottom:1px solid var(--line);background:#0e1a42;border-radius:16px 16px 0 0;touch-action:pan-y}
+.stage svg{display:block;width:100%;height:auto}
+.rp{position:absolute;left:10px;bottom:10px;width:44px;padding:0;font-size:20px}
+.itxt{padding:16px clamp(16px,3vw,28px) 4px;animation:up .5s ease-out}
+.itxt h2.it{font:800 clamp(24px,3vw,34px)/1.1 "Red Hat Display",sans-serif;color:var(--ink);margin:4px 0 8px}
+.itxt p{margin:0 0 10px;font-size:18px;max-width:65ch}
+.merke{background:#fff6b8;color:#2b2700;border-radius:12px;padding:10px 14px;display:inline-block}
+.inav{display:flex;align-items:center;gap:12px;padding:8px clamp(16px,3vw,28px) 18px}
+.inav .go{width:auto;margin-left:auto;padding:8px 26px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--y)}
+ul.sl{list-style:none;padding:0;margin:0}ul.sl button{width:100%;text-align:left;margin-bottom:6px;font-size:15px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.itxt{animation:none}}
 .foot{padding:0 max(3vw,14px) 20px;color:var(--mut);font-size:13px;margin:0}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.pal{flex-direction:row;flex-wrap:wrap}.pal button{width:auto}.pal h2,.pal p{width:100%}.lv{margin-left:0}}
-@media(max-width:600px){.board{aspect-ratio:auto;height:62vw;min-height:230px}.cables svg{max-height:70px}.lv small{display:none}}
+@media(max-width:600px){.board:not(.free){aspect-ratio:auto;height:62vw;min-height:230px}.opts,.opts.cable{grid-template-columns:minmax(0,1fr)}.opt svg.pl{max-height:70px}}
 </style>
 </head>
 <body>
-<header><h1>Netz<span>Werkstatt</span></h1><nav class="lv" id="lv" aria-label="Level"></nav></header>
+<header><div class="brand"><b>KLING</b> Medienbildung&amp;Informatik</div><h1>Netz<span>Werkstatt</span></h1><div id="lname"></div><nav class="lv" id="lv" aria-label="Level"></nav></header>
 <main>
   <aside class="pal" id="pal"></aside>
   <section><div class="board" id="board"></div><div class="hint" id="hint" aria-live="polite"></div></section>
@@ -77,7 +105,8 @@ ul.t li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px
 <symbol id="i-router" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="16" width="26" height="10" rx="2"/><path d="M9 16 6 6M23 16l3-10"/><circle cx="9" cy="21" r="1"/><circle cx="14" cy="21" r="1"/></symbol>
 <symbol id="i-ap" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="23" r="3"/><path d="M10 16a8.5 8.5 0 0 1 12 0M5.5 11.5a15 15 0 0 1 21 0"/></symbol>
 <symbol id="i-repeater" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="16" width="14" height="13" rx="2"/><path d="M11 12a7 7 0 0 1 10 0M7 8a12.5 12.5 0 0 1 18 0"/><path d="M14 22h4"/></symbol>
-<symbol id="i-internet" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 25h15a6 6 0 0 0 .5-12 8.5 8.5 0 0 0-16-1.5A6.8 6.8 0 0 0 9 25z"/></symbol>
+<symbol id="i-internet" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c-4 4-4 20 0 24M16 4c4 4 4 20 0 24"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 25h15a6 6 0 0 0 .5-12 8.5 8.5 0 0 0-16-1.5A6.8 6.8 0 0 0 9 25z"/></symbol>
 <symbol id="i-cable" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26c6 0 6-20 14-20"/><rect x="18" y="2" width="10" height="8" rx="1.5"/></symbol>
 <symbol id="i-trash" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h22M12 9V5h8v4M8 9l1.5 18h13L24 9"/></symbol>
 <symbol id="i-reset" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a10 10 0 1 0 3-7.1M6 4v6h6"/></symbol>
@@ -97,20 +126,25 @@ const T={
   router:{n:'Router',d:'Verbindet das Heimnetz mit dem Internet. Ohne Router kommt kein Paket nach draußen. Unser Router hat 2 Anschlüsse: Internet und Heimnetz.',port:2,infra:1},
   ap:{n:'Access Point',d:'Macht aus dem Kabelnetz ein Funknetz (WLAN). Er braucht selbst ein Kabel zum Netz. Der gelbe Kreis zeigt, wie weit das WLAN reicht.',port:1,infra:1},
   repeater:{n:'Repeater',d:'Verstärkt das WLAN. Stell ihn dorthin, wo er das WLAN noch empfängt. Dann reicht er es weiter.',port:0,infra:1},
-  internet:{n:'Internet',d:'Das weltweite Netz. Dort liegen auch Webseiten und Cloud-Dienste.',port:1}
+  internet:{n:'Internet',d:'Das weltweite Netz aus vielen Millionen Rechnern. Ins Internet kommt man über einen Router.',port:99},
+  cloud:{n:'Cloud',d:'Große Rechner (Server) im Internet. Dort kann man Fotos und Dateien speichern und von überall wieder abrufen.',port:1}
 };
-const EXP={lan:'LAN-Kabel (Netzwerkkabel): verbindet PC, Drucker oder Access Point mit Switch oder Router.',usb:'USB-Kabel: zum Aufladen und um Daten zu übertragen.',hdmi:'HDMI-Kabel: bringt Bild und Ton auf Bildschirm, Fernseher oder Beamer.'};
+const EXP={lan:'LAN-Kabel (Netzwerkkabel): verbindet PC, Drucker oder Access Point mit Switch oder Router.',usb:'USB-Kabel: zum Aufladen und um Daten zu übertragen.',hdmi:'HDMI-Kabel: bringt Bild und Ton auf Bildschirm, Fernseher oder Beamer. Netzwerkdaten überträgt es nicht.'};
 const CN={lan:'LAN-Kabel',usb:'USB-Kabel',hdmi:'HDMI-Kabel'};
+const WC={lan:'#4fc1c6',hdmi:'#b48cff',usb:'#ff9f43'};
+const dq=(q,a,opts)=>({type:'device',q,a,opts});
+const cq=(q,a)=>({type:'cable',q,a});
+const tq=(q,a,opts,exp)=>({type:'text',q,a,opts:[a,...opts],exp});
 const LV=[
- {k:'Kabel',quiz:[
-   ['Der Akku vom Handy ist leer. Welches Kabel lädt es auf?','usb'],
-   ['Der Laptop soll sein Bild auf den Fernseher bringen.','hdmi'],
-   ['Der PC soll per Kabel ins Netzwerk (LAN).','lan'],
-   ['Die Spielkonsole wird an den Fernseher angeschlossen.','hdmi'],
-   ['Du willst Fotos vom Handy per Kabel auf den PC kopieren.','usb'],
-   ['Der Drucker soll mit dem Switch verbunden werden.','lan']],
-  story:'Welches Kabel passt? Tippe auf das richtige Kabel.',
-  learn:['USB: Laden und Daten','HDMI: Bild und Ton zum Bildschirm','LAN-Kabel: Geräte ins Netzwerk']},
+ {k:'Einführung',kind:'intro',story:'Lerne die Geräte im Netzwerk kennen. Blättere mit „Weiter“ oder wische zur Seite.'},
+ {k:'Wer macht was?',kind:'quiz',story:'Jedes Gerät hat eine Aufgabe. Welches Gerät ist gemeint?',
+  items:[dq('Verbindet mehrere Geräte per Kabel im gleichen Netzwerk.','switch',['switch','router','repeater','drucker']),
+   dq('Verbindet dein Heimnetz mit dem Internet.','router',['ap','router','switch','laptop']),
+   dq('Macht aus dem Kabelnetz ein Funknetz (WLAN).','ap',['repeater','switch','ap','router']),
+   dq('Das WLAN reicht nicht weit genug. Dieses Gerät verstärkt es.','repeater',['router','repeater','drucker','switch']),
+   dq('Ein Computer, den du überall mitnehmen kannst.','laptop',['pc','laptop','switch','drucker']),
+   dq('Bringt Texte und Bilder aufs Papier.','drucker',['drucker','pc','ap','tablet'])],
+  learn:['Switch: verbindet Geräte per Kabel','Router: Tor zum Internet','Access Point: macht WLAN','Repeater: verstärkt WLAN']},
  {k:'Klassen-LAN',story:'Zwei PCs im Computerraum sollen auf dem Drucker drucken.',
   rooms:[[40,40,920,520,'Computerraum']],
   fixed:[{id:'a',type:'pc',x:200,y:180,name:'PC 1'},{id:'b',type:'pc',x:200,y:430,name:'PC 2'},{id:'c',type:'drucker',x:800,y:300,name:'Drucker'}],
@@ -118,6 +152,13 @@ const LV=[
   start:'Wähle links ein Gerät und tippe auf den Plan. Mit „Kabel ziehen“ verbindest du zwei Geräte.',
   tip:'Tipp: Jeder PC hat nur einen Anschluss. Stell einen Switch in die Mitte und verbinde alle drei Geräte mit ihm.',
   learn:['LAN heißt lokales Netzwerk: Geräte sind per Kabel verbunden.','Der Switch verbindet mehrere Geräte im gleichen Netz.']},
+ {k:'Großer Computerraum',story:'Sechs PCs sollen auf einem Drucker drucken. Aber jeder Switch hat nur 4 Anschlüsse!',
+  rooms:[[40,40,920,520,'Computerraum']],ports:{switch:4},
+  fixed:[{id:'p1',type:'pc',x:130,y:150,name:'PC 1'},{id:'p2',type:'pc',x:130,y:300,name:'PC 2'},{id:'p3',type:'pc',x:130,y:450,name:'PC 3'},{id:'p4',type:'pc',x:870,y:150,name:'PC 4'},{id:'p5',type:'pc',x:870,y:300,name:'PC 5'},{id:'p6',type:'pc',x:870,y:450,name:'PC 6'},{id:'d',type:'drucker',x:500,y:500,name:'Drucker'}],
+  palette:{switch:3},tasks:[['p1','d'],['p2','d'],['p3','d'],['p4','d'],['p5','d'],['p6','d']],
+  start:'Sieben Geräte, aber jeder Switch hat nur 4 Anschlüsse. Wie viele Switches brauchst du?',
+  tip:'Tipp: Man kann Switches mit einem Kabel aneinanderhängen. Ein Switch links für PC 1–3, einer rechts für PC 4–6, einer in der Mitte für den Drucker und die beiden anderen Switches.',
+  learn:['Switches kann man miteinander verbinden.','So wird das Netz größer, und alle Geräte sind im gleichen LAN.']},
  {k:'Heimnetz',story:'Familie Yilmaz zieht ein. Laptop und Tablet sollen ins Internet, und vom Tablet aus soll man drucken können.',
   rooms:[[40,130,450,440,'Wohnzimmer'],[510,130,450,440,'Arbeitszimmer']],
   fixed:[{id:'i',type:'internet',x:500,y:60,name:'Internet'},{id:'l',type:'laptop',x:840,y:250,name:'Laptop'},{id:'d',type:'drucker',x:640,y:250,name:'Drucker'},{id:'t',type:'tablet',x:150,y:480,name:'Tablet'}],
@@ -127,32 +168,144 @@ const LV=[
   learn:['Der Router verbindet das Heimnetz mit dem Internet.','Der Access Point macht ein WLAN, also ein Funknetz.','Das Tablet hat kein Kabel. Es braucht WLAN.']},
  {k:'Funkloch',story:'Im Kinderzimmer hat das Handy kein WLAN. Sorge dafür, dass es ins Internet kommt.',
   rooms:[[40,130,420,440,'Wohnzimmer'],[480,130,160,440,'Flur'],[660,130,300,440,'Kinderzimmer']],
-  fixed:[{id:'i',type:'internet',x:250,y:62,name:'Internet'},{id:'r',type:'router',x:130,y:250,name:'Router'},{id:'w',type:'ap',x:300,y:420,name:'Access Point'},{id:'t',type:'tablet',x:140,y:490,name:'Tablet'},{id:'h',type:'handy',x:770,y:320,name:'Handy'}],
+  fixed:[{id:'i',type:'internet',x:250,y:60,name:'Internet'},{id:'r',type:'router',x:130,y:250,name:'Router'},{id:'w',type:'ap',x:300,y:420,name:'Access Point'},{id:'t',type:'tablet',x:140,y:490,name:'Tablet'},{id:'h',type:'handy',x:770,y:320,name:'Handy'}],
   links:[['i','r'],['r','w']],palette:{repeater:1,ap:1},tasks:[['h','i'],['t','i']],
   start:'Der gelbe Kreis zeigt, wie weit das WLAN reicht. Das Handy liegt außerhalb.',
   tip:'Tipp: Stell den Repeater in den Flur, noch innerhalb des gelben Kreises. Dann reicht das WLAN bis ins Kinderzimmer.',
-  learn:['Ein Repeater verstärkt das WLAN und vergrößert die Reichweite.','Er muss selbst noch Empfang haben.']}
+  learn:['Ein Repeater verstärkt das WLAN und vergrößert die Reichweite.','Er muss selbst noch Empfang haben.']},
+ {k:'WLAN im Garten',story:'Im Sommer will die Familie im Garten Musik vom Handy streamen. Der Garten ist weit weg vom Access Point.',
+  rooms:[[40,130,500,440,'Haus'],[560,130,400,440,'Garten']],
+  fixed:[{id:'i',type:'internet',x:200,y:60,name:'Internet'},{id:'r',type:'router',x:110,y:240,name:'Router'},{id:'w',type:'ap',x:300,y:430,name:'Access Point'},{id:'t',type:'tablet',x:110,y:480,name:'Tablet'},{id:'h',type:'handy',x:880,y:420,name:'Handy'}],
+  links:[['i','r'],['r','w']],palette:{repeater:2,switch:1},tasks:[['h','i'],['t','i']],
+  start:'Ein Repeater allein schafft es nicht bis in den Garten. Probier es aus!',
+  tip:'Tipp: Repeater kann man hintereinander stellen. Der zweite Repeater muss im Kreis des ersten stehen.',
+  learn:['Mehrere Repeater können das WLAN Schritt für Schritt weitertragen.','Jeder Repeater braucht selbst Empfang.']},
+ {k:'Fehlersuche 1',detective:1,story:'Seit gestern kommt das Tablet im Klassenzimmer nicht mehr ins Internet. Der Hausmeister war da. Finde den Fehler!',
+  rooms:[[40,130,450,440,'Computerraum'],[510,130,450,440,'Klassenzimmer']],
+  fixed:[{id:'i',type:'internet',x:250,y:60,name:'Internet'},{id:'r',type:'router',x:130,y:230,name:'Router'},{id:'s',type:'switch',x:320,y:330,name:'Switch'},{id:'p',type:'pc',x:130,y:480,name:'PC'},{id:'d',type:'drucker',x:380,y:490,name:'Drucker'},{id:'w',type:'ap',x:650,y:300,name:'Access Point'},{id:'t',type:'tablet',x:820,y:470,name:'Tablet'}],
+  wires:[['i','r'],['r','s'],['s','p'],['s','d']],palette:{},tasks:[['p','i'],['t','i'],['t','d']],
+  start:'Schick zuerst die Pakete los. Dann untersuche das Netz: Tippe Geräte und Kabel an.',
+  tip:'Tipp: Schau dir den Access Point genau an. Womit ist er verbunden?',
+  learn:['Bei der Fehlersuche prüft man Schritt für Schritt jede Verbindung.','Ein Access Point ohne Kabel zum Netz funkt ins Leere.']},
+ {k:'Fehlersuche 2',detective:1,story:'Hier ist einiges schiefgelaufen: Drei Fehler stecken in diesem Netz. Niemand kommt ins Internet, und drucken geht auch nicht.',
+  rooms:[[40,130,450,440,'Computerraum'],[510,130,450,440,'Klassenzimmer']],
+  fixed:[{id:'i',type:'internet',x:250,y:60,name:'Internet'},{id:'s',type:'switch',x:320,y:300,name:'Switch'},{id:'p',type:'pc',x:130,y:480,name:'PC'},{id:'d',type:'drucker',x:380,y:490,name:'Drucker'},{id:'w',type:'ap',x:620,y:250,name:'Access Point',move:1},{id:'t',type:'tablet',x:880,y:500,name:'Tablet'}],
+  wires:[['i','s'],['s','p'],['s','d','hdmi'],['s','w']],palette:{router:1},tasks:[['p','i'],['p','d'],['t','i']],
+  start:'Tippe die Kabel an, um zu sehen, was für Kabel es sind. Den Access Point kannst du verschieben.',
+  tip:'Tipp: 1. Zwischen Internet und Switch fehlt ein Gerät. 2. Ein Kabel ist das falsche. 3. Das Tablet ist zu weit vom Access Point weg.',
+  learn:['Ins Internet kommt man nur über einen Router.','Ein HDMI-Kabel überträgt keine Netzwerkdaten.','Ein Access Point muss nah genug an den Geräten stehen.']},
+ {k:'Die ganze Schule',ports:{switch:4},story:'Jetzt die ganze Schule: Computerraum, Lehrerzimmer, Klassenzimmer und Pausenhof sollen ins Netz.',
+  rooms:[[40,130,300,220,'Computerraum'],[40,370,300,200,'Lehrerzimmer'],[360,130,320,440,'Klassenzimmer'],[700,130,260,440,'Pausenhof']],
+  fixed:[{id:'i',type:'internet',x:500,y:60,name:'Internet'},{id:'p1',type:'pc',x:110,y:250,name:'PC 1'},{id:'p2',type:'pc',x:270,y:250,name:'PC 2'},{id:'l',type:'laptop',x:110,y:480,name:'Laptop'},{id:'d',type:'drucker',x:270,y:480,name:'Drucker'},{id:'t1',type:'tablet',x:430,y:490,name:'Tablet 1'},{id:'t2',type:'tablet',x:610,y:490,name:'Tablet 2'},{id:'h',type:'handy',x:880,y:300,name:'Handy'}],
+  palette:{router:1,switch:2,ap:1,repeater:1},tasks:[['p1','d'],['p2','i'],['l','i'],['t1','d'],['t2','i'],['h','i']],
+  start:'Plane zuerst: Welche Geräte brauchen ein Kabel, welche WLAN? Jeder Switch hat 4 Anschlüsse.',
+  tip:'Tipp: Internet → Router → Switch A. Switch A verbindet PC 1, PC 2 und Switch B. Switch B verbindet Laptop, Drucker und den Access Point. Für den Pausenhof brauchst du den Repeater.',
+  learn:['Große Netze bestehen aus vielen kleinen Teilen.','Kabel (LAN) für feste Geräte, WLAN für Tablets und Handys.','Ein Router reicht für das ganze Schulnetz.']},
+ {k:'Ab in die Cloud',story:'Du willst Oma ein Foto schicken. Du lädst es vom Tablet in die Cloud, und Oma holt es sich von dort auf ihr Tablet.',
+  rooms:[[40,130,440,440,'Bei dir zu Hause'],[520,130,440,440,'Bei Oma']],
+  fixed:[{id:'i',type:'internet',x:380,y:60,name:'Internet'},{id:'cl',type:'cloud',x:620,y:60,name:'Cloud'},{id:'or',type:'router',x:860,y:230,name:'Router'},{id:'ow',type:'ap',x:700,y:420,name:'Access Point'},{id:'ot',type:'tablet',x:870,y:490,name:'Omas Tablet'},{id:'t',type:'tablet',x:150,y:480,name:'Dein Tablet'}],
+  links:[['i','cl'],['i','or'],['or','ow']],palette:{router:1,ap:1,switch:1},
+  tasks:[['t','cl','Foto hochladen: Dein Tablet → Cloud'],['cl','ot','Foto abrufen: Cloud → Omas Tablet']],
+  start:'Bei Oma ist schon alles eingerichtet. Bei dir zu Hause fehlt das Netz.',
+  tip:'Tipp: Dein Tablet braucht WLAN (Access Point), und der Access Point braucht einen Weg ins Internet (Router).',
+  learn:['Cloud heißt: Daten liegen auf Servern im Internet.','Vorteil: Du kommst von überall und mit jedem Gerät an deine Dateien.','Bedenken: Die Daten liegen bei einer fremden Firma. Ohne Internet kommst du nicht an sie heran.']},
+ {k:'Abschlusstest',kind:'test',story:'14 Fragen zu allem, was du geübt hast. Erst am Ende siehst du dein Ergebnis. Viel Erfolg!',
+  items:[
+   tq('Was bedeutet LAN?','Ein lokales Netzwerk, bei dem Geräte per Kabel verbunden sind',['Ein Kabel für Bild und Ton','Das weltweite Internet','Ein Funknetz ohne Kabel']),
+   tq('Was bedeutet WLAN?','Ein lokales Netzwerk über Funk, ohne Kabel',['Ein besonders langes Netzwerkkabel','Ein Speicher im Internet','Ein Drucker im Netzwerk']),
+   dq('Welches Gerät verbindet dein Heimnetz mit dem Internet?','router',['router','switch','repeater','drucker']),
+   dq('Welches Gerät verbindet mehrere PCs per Kabel im gleichen Netz?','switch',['ap','switch','router','laptop']),
+   dq('Welches Gerät macht aus dem Kabelnetz ein WLAN?','ap',['repeater','drucker','ap','switch']),
+   tq('Im Kinderzimmer ist das WLAN zu schwach. Was hilft?','Ein Repeater zwischen Access Point und Kinderzimmer',['Ein zweiter Drucker','Ein HDMI-Kabel','Ein Switch im Kinderzimmer ohne Kabel']),
+   tq('Das Tablet hat keinen LAN-Anschluss. Wie kommt es ins Netz?','Über WLAN',['Über ein HDMI-Kabel','Gar nicht','Über den Drucker']),
+   cq('Welches Kabel bringt Bild und Ton auf den Fernseher?','hdmi'),
+   cq('Welches Kabel brauchst du, um dein Handy aufzuladen?','usb'),
+   cq('Mit welchem Kabel kommt der PC ins Netzwerk?','lan'),
+   tq('Was versteht man unter Cloud Computing?','Daten und Programme liegen auf Servern im Internet',['Eine Wettervorhersage im Internet','Ein besonders schnelles WLAN','Ein Kabel ohne Stecker']),
+   tq('Was ist ein Vorteil der Cloud?','Man kommt von überall an seine Dateien',['Man braucht nie Internet','Die Daten sind nur auf dem eigenen Gerät','Das Tablet lädt schneller auf']),
+   tq('Welche Bedenken kann man bei Cloud-Diensten haben?','Die eigenen Daten liegen bei einer fremden Firma',['Die Cloud macht den Bildschirm kaputt','Man kann keine Fotos mehr machen','Der Drucker funktioniert nicht mehr']),
+   tq('Alle PCs können drucken, aber niemand kommt ins Internet. Welches Gerät ist wohl kaputt?','Der Router',['Der Drucker','Ein PC','Die Maus'])
+  ]}
 ];
-let stars={};try{stars=JSON.parse(localStorage.getItem('nw-stars')||'{}')}catch(e){}
-const saveStars=()=>{try{localStorage.setItem('nw-stars',JSON.stringify(stars))}catch(e){}};
-let cur=0,devs=[],links=[],left={},mode=null,pick=null,cableA=null,fails=0,done=[],busy=false,won=false,uid=0,info=null,qi=0,qans=null,drag=null;
+let stars={};try{stars=JSON.parse(localStorage.getItem('nw-stars2')||'{}')}catch(e){}
+const saveStars=()=>{try{localStorage.setItem('nw-stars2',JSON.stringify(stars))}catch(e){}};
+let cur=0,devs=[],links=[],left={},mode=null,pick=null,cableA=null,fails=0,done=[],busy=false,won=false,uid=0,info=null,drag=null;
+let qi=0,qopts=[],qans=null,qres=[],run=[],tname='',tstarted=false,attempt=0;
 const $=id=>document.getElementById(id);
 const byId=id=>devs.find(d=>d.id==id);
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const nm=d=>d.name||T[d.type].n;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const portsOf=t=>(LV[cur].ports&&LV[cur].ports[t])||T[t].port;
+const TF=t=>['internet','cloud'].includes(t)?['#4fc1c6','#0b1433']:T[t].infra?['#f7e463','#0b1433']:['#eef2ff','#0b1433'];
+const tile=(t,x,y,lab)=>{const [f,c]=TF(t);return `<g transform="translate(${x} ${y})"><rect x="-66" y="-48" width="132" height="96" rx="18" fill="${f}"/><use href="#i-${t}" x="-20" y="-42" width="40" height="40" style="color:${c}"/><text y="32" text-anchor="middle" fill="${c}" font-size="${lab.length>9?17:22}" font-weight="700" font-family="Red Hat Text, system-ui, sans-serif">${lab}</text></g>`};
+const ap=(b,inner)=>`<g opacity="0">${inner}<animate attributeName="opacity" from="0" to="1" begin="${b}s" dur="0.5s" fill="freeze"/></g>`;
+const gone=(b,inner)=>`<g>${inner}<animate attributeName="opacity" from="1" to="0" begin="${b}s" dur="0.4s" fill="freeze"/></g>`;
+const ln=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4fc1c6" stroke-width="7" stroke-linecap="round"/>`;
+const wl=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#f7e463" stroke-width="3.5" stroke-dasharray="3 10" stroke-linecap="round"/>`;
+const pk=(d,dur,b=0)=>`<circle r="12" fill="#e8452c" stroke="#fff" stroke-width="4" opacity="0"><set attributeName="opacity" to="1" begin="${b}s"/><animateMotion path="${d}" dur="${dur}s" begin="${b}s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"/></circle>`;
+const wave=(x,y,r,b)=>`<circle cx="${x}" cy="${y}" r="30" fill="none" stroke="#f7e463" stroke-width="4" opacity="0"><animate attributeName="r" from="30" to="${r}" dur="2.4s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.9" to="0" dur="2.4s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+const tx=(x,y,t,c='#a9b8e6',sz=22,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${sz}" font-weight="700" font-family="Red Hat Display, system-ui, sans-serif">${t}</text>`;
+const range=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(247,228,99,.07)" stroke="#f7e463" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="10 8"/>`;
+const photo=`<g><rect x="-26" y="-20" width="52" height="40" rx="5" fill="#fff" stroke="#0b1433" stroke-width="3"/><path d="M-20 14l13-15 9 10 6-6 12 11z" fill="#4fc1c6"/><circle cx="12" cy="-8" r="5" fill="#f7e463"/></g>`;
+const mv=(inner,d,dur,b,kt='0;0.35;1')=>`<g opacity="0"><set attributeName="opacity" to="1" begin="${b}s"/>${inner}<animateMotion path="${d}" dur="${dur}s" begin="${b}s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="${kt}" calcMode="linear"/></g>`;
+const SL=[
+ {t:'Wie kommt dein Foto ins Internet?',p:'Wenn du ein Foto verschickst, reist es als kleines Datenpaket (roter Punkt) durch viele Geräte. Diese Geräte lernst du jetzt kennen.',
+  svg:wl(150,410,350,410)+ln(350,410,550,310)+ln(550,310,730,210)+ln(730,210,880,110)+tile('tablet',150,410,'Tablet')+tile('ap',350,410,'Access Point')+tile('switch',550,310,'Switch')+tile('router',730,210,'Router')+tile('internet',880,110,'Internet')+pk('M150 410 L350 410 L550 310 L730 210 L880 110',4.5,0.5)},
+ {t:'Endgeräte',p:'Mit diesen Geräten arbeitest du. PC, Laptop und Drucker haben einen Anschluss für ein Netzwerkkabel. Tablet und Handy haben keinen: Sie kommen nur per Funk ins Netz.',m:'Endgeräte sind die Geräte, an denen Menschen arbeiten.',
+  svg:[['pc','PC'],['laptop','Laptop'],['drucker','Drucker'],['tablet','Tablet'],['handy','Handy']].map(([t,l],i)=>ap(0.3+i*0.5,tile(t,110+i*195,200,l))).join('')+ap(3,tx(305,310,'mit LAN-Anschluss','#4fc1c6')+`<path d="M60 275h490" stroke="#4fc1c6" stroke-width="4"/>`)+ap(3.5,tx(792,310,'nur WLAN','#f7e463')+`<path d="M640 275h300" stroke="#f7e463" stroke-width="4" stroke-dasharray="6 6"/>`)},
+ {t:'Das LAN-Kabel',p:'Das Netzwerkkabel verbindet Geräte fest miteinander. Durch das Kabel fließen die Datenpakete hin und her. Mehrere Geräte, die so verbunden sind, bilden ein LAN.',m:'LAN = lokales Netzwerk mit Kabel, zum Beispiel im Computerraum.',
+  svg:ln(180,300,820,300)+tile('pc',180,300,'PC')+tile('switch',820,300,'Switch')+pk('M246 300 L754 300',2.5,0.3)+pk('M754 300 L246 300',2.5,1.5)+`<g transform="translate(395 70) scale(1.6)"><path d="M4 40h36" stroke="#a9b8e6" stroke-width="7" stroke-linecap="round"/><rect x="38" y="24" width="56" height="32" rx="4" fill="#3b4fd8"/><rect x="92" y="26" width="22" height="28" rx="2" fill="#dfe6ff"/><rect x="96" y="16" width="14" height="10" rx="2" fill="#dfe6ff"/><path d="M96 33v14M101 33v14M106 33v14M111 33v14" stroke="#b08a20" stroke-width="2"/></g>`+tx(500,230,'LAN-Stecker','#a9b8e6',20)},
+ {t:'Der Switch',p:'Der Switch verbindet mehrere Geräte per Kabel. Er schaut sich jedes Paket an und schickt es nur zu dem Gerät, für das es bestimmt ist.',m:'Switch = Verteiler im Netzwerk.',
+  svg:ln(500,270,160,100)+ln(500,270,840,100)+ln(500,270,160,430)+ln(500,270,840,430)+tile('switch',500,270,'Switch')+tile('pc',160,100,'PC 1')+tile('pc',840,100,'PC 2')+tile('pc',160,430,'PC 3')+tile('drucker',840,430,'Drucker')+pk('M160 100 L500 270 L840 430',3.5,0.5)+pk('M160 430 L500 270 L840 100',3.5,2.2)},
+ {t:'Der Router',p:'Der Router verbindet dein Heimnetz mit dem Internet. Er ist wie die Haustür: Alles, was ins Internet will oder von dort kommt, muss durch den Router.',m:'Router = Tor zum Internet.',
+  svg:`<rect x="30" y="40" width="580" height="440" rx="20" fill="rgba(79,193,198,.06)" stroke="#3d5bb0" stroke-width="4" stroke-dasharray="14 10"/>`+tx(60,80,'Dein Heimnetz','#7f93d6',24,'start')+tx(870,190,'Internet','#7f93d6',24)+ln(160,180,330,340)+ln(330,340,610,260)+ln(610,260,870,280)+tile('pc',160,180,'PC')+tile('switch',330,340,'Switch')+tile('router',610,260,'Router')+tile('internet',870,280,'Internet')+pk('M160 180 L330 340 L610 260 L870 280',4,0.5)},
+ {t:'Der Access Point',p:'Der Access Point macht aus dem Kabelnetz ein Funknetz: das WLAN. Tablets und Handys verbinden sich per Funk mit ihm. Der Access Point selbst braucht ein Kabel zum Netz. Zu Hause steckt er oft schon im Router.',m:'WLAN = lokales Netzwerk über Funk.',
+  svg:ln(150,270,420,270)+wave(420,270,330,0)+wave(420,270,330,0.8)+wave(420,270,330,1.6)+tile('switch',150,270,'Switch')+tile('ap',420,270,'Access Point')+ap(1.5,wl(420,270,720,150)+tile('tablet',720,150,'Tablet'))+ap(2.2,wl(420,270,740,400)+tile('handy',740,400,'Handy'))+pk('M150 270 L420 270 L720 150',3.5,3)},
+ {t:'Der Repeater',p:'Das WLAN reicht nicht unendlich weit. Ist ein Gerät zu weit weg, hilft ein Repeater: Er empfängt das WLAN und sendet es weiter, so wird die Reichweite größer.',m:'Repeater = WLAN-Verstärker. Er muss selbst noch Empfang haben.',
+  svg:range(280,280,220)+ap(2,range(490,280,220))+ln(80,280,280,280)+tile('router',80,280,'Router')+tile('ap',280,280,'Access Point')+tile('handy',740,280,'Handy')+gone(2.8,tx(740,370,'kein WLAN','#ff9c86'))+ap(1.4,tile('repeater',490,280,'Repeater'))+ap(2.4,wl(280,280,490,280))+ap(2.8,wl(490,280,740,280)+tx(740,370,'Empfang!','#4fc1c6'))},
+ {t:'Das Internet',p:'Das Internet ist ein riesiges Netz aus vielen Millionen Netzwerken auf der ganzen Welt. Jedes Heimnetz und jedes Schulnetz ist über seinen Router daran angeschlossen.',m:'Internet = weltweites Netz aus vielen Netzen.',
+  svg:[[140,100],[860,100],[110,400],[890,400],[500,460]].map(([x,y])=>ln(500,240,x,y)).join('')+`<circle cx="500" cy="240" r="105" fill="#4fc1c6"/><use href="#i-internet" x="420" y="160" width="160" height="160" style="color:#0b1433"/>`+[[140,100,'Schule'],[860,100,'Zuhause'],[110,400,'Firma'],[890,400,'Bücherei'],[500,460,'Rathaus']].map(([x,y,l],i)=>ap(0.3+i*0.3,`<g transform="translate(${x} ${y}) scale(.8)">${tile('router',0,0,l)}</g>`)).join('')+pk('M140 100 L500 240 L890 400',3,1.5)+pk('M860 100 L500 240 L110 400',3,2.3)+pk('M500 460 L500 240 L140 100',3,3.1)},
+ {t:'Die Cloud',p:'Die Cloud sind große Rechner (Server) im Internet. Du kannst dort Fotos und Dateien speichern und von überall wieder abrufen, auch mit einem anderen Gerät.',m:'Vorteil: überall Zugriff. Bedenken: Die Daten liegen bei einer fremden Firma, und ohne Internet kommst du nicht heran.',
+  svg:ln(150,380,500,120)+ln(500,120,850,380)+tile('tablet',150,380,'Tablet')+`<g transform="translate(500 120)"><rect x="-90" y="-60" width="180" height="120" rx="24" fill="#4fc1c6"/><use href="#i-cloud" x="-34" y="-52" width="68" height="68" style="color:#0b1433"/><text y="44" text-anchor="middle" fill="#0b1433" font-size="24" font-weight="700" font-family="Red Hat Text, system-ui, sans-serif">Cloud</text></g>`+tile('handy',850,380,'Handy')+tx(290,230,'hochladen','#a9b8e6',20,'end')+tx(710,230,'abrufen','#a9b8e6',20,'start')+mv(photo,'M150 330 L500 160',5,0.5)+mv(photo,'M500 160 L850 330',5,2.3)},
+ {t:'So hängt alles zusammen',p:'Endgeräte hängen per Kabel am Switch oder per WLAN am Access Point. Der Switch verbindet alles im Haus, der Router führt ins Internet, und dort liegt auch die Cloud.',m:'Jetzt bist du dran: Baue selbst Netzwerke!',last:1,
+  svg:ln(130,120,380,270)+ln(130,420,380,270)+ln(380,270,560,270)+ln(380,270,620,450)+ln(560,270,730,150)+ln(730,150,890,150)+wl(620,450,870,450)+wl(620,450,840,320)+tile('pc',130,120,'PC')+tile('drucker',130,420,'Drucker')+tile('switch',380,270,'Switch')+tile('ap',620,450,'Access Point')+tile('tablet',870,450,'Tablet')+tile('handy',840,320,'Handy')+tile('router',560,270,'Router')+tile('internet',730,150,'Internet')+`<g transform="translate(890 150) scale(.85)">${tile('cloud',0,0,'Cloud')}</g>`+pk('M870 450 L620 450 L380 270 L560 270 L730 150 L890 150',5,0.5)+pk('M130 120 L380 270 L130 420',3,1)}
+];
+let si=0;
+function drawIntro(){
+  const b=$('board'),S=SL[si],n=SL.length;
+  b.innerHTML=`<div class="intro"><div class="stage" id="stage"><svg id="isvg" viewBox="0 0 1000 520" role="img" aria-label="${esc(S.t)}">${S.svg}</svg><button class="rp" id="rp" aria-label="Animation nochmal abspielen">↻</button></div>
+   <div class="itxt"><p class="qn">${si+1} / ${n}</p><h2 class="it">${S.t}</h2><p>${S.p}</p>${S.m?`<p class="merke"><b>Merke:</b> ${S.m}</p>`:''}</div>
+   <div class="inav"><button id="pv" ${si==0?'style="visibility:hidden"':''}>Zurück</button><div class="dots" aria-hidden="true">${SL.map((x,i)=>`<i class="${i==si?'on':''}"></i>`).join('')}</div><button class="go" id="nx2">${S.last?'Los geht’s: Level 1':'Weiter'}</button></div></div>`;
+  const sv=$('isvg');if(RM&&sv.pauseAnimations){try{sv.setCurrentTime(6);sv.pauseAnimations()}catch(e){}}
+  $('rp').onclick=()=>drawIntro();
+  $('pv').onclick=()=>goSlide(si-1);
+  $('nx2').onclick=()=>{if(S.last){stars[cur]=1;saveStars();load(cur+1)}else goSlide(si+1)};
+  const st=$('stage');let x0=null;
+  st.addEventListener('pointerdown',e=>{x0=e.clientX});
+  st.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(dx<-50)goSlide(si+1);else if(dx>50)goSlide(si-1)});
+}
+function goSlide(i){if(i<0||i>=SL.length)return;si=i;drawIntro();renderSide()}
+document.addEventListener('keydown',e=>{if(LV[cur].kind!='intro'||e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')goSlide(si+1);if(e.key=='ArrowLeft')goSlide(si-1)});
+
 function hint(t,c){const h=$('hint');h.textContent=t||'';h.className='hint'+(c?' '+c:'')}
 
 function load(i){
-  const L=LV[i];cur=i;fails=0;done=[];won=false;mode=null;pick=null;cableA=null;info=null;busy=false;
-  if(L.quiz){qi=0;qans=null;}
-  else{devs=L.fixed.map(d=>({...d,fixed:true}));links=(L.links||[]).map(([a,b])=>({a,b,fixed:true}));left={...L.palette};}
-  renderAll();hint(L.quiz?'Schau dir die Stecker genau an.':L.start);
+  const L=LV[i];cur=i;fails=0;done=[];won=false;mode=null;pick=null;cableA=null;info=null;busy=false;drag=null;
+  if(L.kind=='intro'){si=0}
+  else if(L.kind){qi=0;qres=[];tstarted=false;run=L.kind=='test'?shuffle(L.items.slice()):L.items;prepQ()}
+  else{devs=L.fixed.map(d=>({...d,fixed:true}));
+    links=[...(L.links||[]).map(([a,b])=>({a,b,kind:'lan',fixed:true})),...(L.wires||[]).map(([a,b,k])=>({a,b,kind:k||'lan'}))];left={...L.palette};}
+  $('board').innerHTML='';renderAll();
+  hint(L.kind=='intro'?'Schau dir die Animation an. Mit ↻ startet sie neu.':L.kind=='quiz'?'Schau genau hin und tippe auf deine Antwort.':L.kind=='test'?'Gib deinen Namen ein und starte den Test.':L.start);
 }
 
+const okLink=l=>{if(l.kind!='lan')return false;const a=byId(l.a).type,b=byId(l.b).type;
+  const bad=(x,y)=>(x=='internet'&&!['router','cloud'].includes(y))||(x=='cloud'&&y!='internet');return !bad(a,b)&&!bad(b,a)};
 function net(){
   const adj={},wl=[],act=new Set();devs.forEach(d=>adj[d.id]=[]);
-  links.forEach(l=>{adj[l.a].push(l.b);adj[l.b].push(l.a)});
+  links.filter(okLink).forEach(l=>{adj[l.a].push(l.b);adj[l.b].push(l.a)});
   devs.filter(d=>d.type=='ap').forEach(d=>act.add(d.id));
   let ch=true;const reps=devs.filter(d=>d.type=='repeater');
   while(ch){ch=false;for(const r of reps){if(act.has(r.id))continue;const p=devs.find(o=>act.has(o.id)&&dist(o,r)<=R);if(p){act.add(r.id);wl.push([p.id,r.id]);ch=true}}}
@@ -163,46 +316,60 @@ function net(){
 function bfs(s,adj){const prev={[s]:null},q=[s];while(q.length){const u=q.shift();for(const v of adj[u])if(!(v in prev)){prev[v]=u;q.push(v)}}return prev}
 function path(s,t,adj){const p=bfs(s,adj);if(!(t in p))return null;const out=[];for(let u=t;u!=null;u=p[u])out.unshift(byId(u));return out}
 const wired=id=>links.filter(l=>l.a==id||l.b==id);
+const other=(l,id)=>byId(l.a==id?l.b:l.a);
 
 function why(s,t,g){
   const S=byId(s),D=byId(t);
+  for(const x of[S,D])if(T[x.type].wifi&&!g.wl.some(w=>w[1]==x.id))return g.act.size?`${nm(x)} ist außerhalb der WLAN-Reichweite. Bring das WLAN näher heran.`:`${nm(x)} findet kein WLAN. Es hat keinen LAN-Anschluss und braucht einen Access Point.`;
   if(devs.some(d=>d.type=='repeater'&&!g.act.has(d.id)))return 'Ein Repeater ist zu weit weg. Er muss selbst noch WLAN empfangen, um es weiterzugeben.';
-  if(T[S.type].wifi&&!g.wl.some(w=>w[1]==s))return g.act.size?`${nm(S)} ist außerhalb der WLAN-Reichweite. Bring das WLAN näher heran.`:`${nm(S)} findet kein WLAN. Es hat keinen LAN-Anschluss und braucht einen Access Point.`;
-  const reach=bfs(s,g.adj);
-  if(devs.some(d=>d.type=='ap'&&d.id in reach&&!wired(d.id).length))return 'Der Access Point hat kein Kabel zum Netz. Ohne Kabel funkt er ins Leere.';
-  if(D.type=='internet'&&!wired(t).length)return 'Das Internet ist noch nicht angeschlossen. Dafür brauchst du einen Router.';
-  for(const x of[S,D])if(T[x.type].port==1&&!T[x.type].infra&&x.type!='internet'&&!wired(x.id).length)return `${nm(x)} hat noch kein Kabel.`;
+  const wrong=links.find(l=>l.kind!='lan');if(wrong)return `Zwischen ${nm(byId(wrong.a))} und ${nm(byId(wrong.b))} steckt ein ${CN[wrong.kind]}. Es überträgt keine Netzwerkdaten.`;
+  const badNet=links.find(l=>!okLink(l));if(badNet){const x=['internet','cloud'].includes(byId(badNet.a).type)?byId(badNet.b):byId(badNet.a);return `Das Internet hängt direkt am ${nm(x)}. Ins Internet kommt man nur über einen Router.`}
+  for(const x of[S,D]){const reach=bfs(x.id,g.adj);
+    if(devs.some(d=>d.type=='ap'&&d.id in reach&&!wired(d.id).length))return 'Der Access Point hat kein Kabel zum Netz. Ohne Kabel funkt er ins Leere.'}
+  const net1=['internet','cloud'];
+  if(net1.includes(S.type)!=net1.includes(D.type)){const home=net1.includes(S.type)?D:S;const reach=bfs(home.id,g.adj);
+    if(!devs.some(d=>d.type=='router'&&d.id in reach&&wired(d.id).some(l=>okLink(l)&&other(l,d.id).type=='internet')))return 'Ins Internet kommt man nur über einen Router, der mit dem Internet verbunden ist.'}
+  for(const x of[S,D])if(T[x.type].port==1&&!T[x.type].infra&&!net1.includes(x.type)&&!wired(x.id).length)return `${nm(x)} hat noch kein Kabel.`;
   return `Das Paket findet keinen Weg von ${nm(S)} zu ${nm(D)}. Prüfe, ob alle Geräte verbunden sind.`;
 }
 
 function tryLink(a,b){
   const ta=T[a.type],tb=T[b.type];
   for(const [x,t] of [[a,ta],[b,tb]])if(!t.port)return hint(`${nm(x)} hat keinen LAN-Anschluss. `+(t.wifi?'Es kommt nur über WLAN ins Netz.':'Der Repeater arbeitet nur über Funk.'),'bad');
-  if((a.type=='internet'&&b.type!='router')||(b.type=='internet'&&a.type!='router'))return hint('Das Internet kann man nur an einen Router anschließen.','bad');
+  for(const [x,y] of [[a,b],[b,a]]){
+    if(x.type=='internet'&&!['router','cloud'].includes(y.type))return hint('Das Internet kann man nur an einen Router anschließen.','bad');
+    if(x.type=='cloud'&&y.type!='internet')return hint('Die Cloud liegt im Internet. Man erreicht sie über das Internet.','bad');
+  }
   if(links.some(l=>(l.a==a.id&&l.b==b.id)||(l.a==b.id&&l.b==a.id)))return hint('Die beiden sind schon verbunden.');
   for(const [x,y] of [[a,b],[b,a]]){
     const n=wired(x.id);
     if(x.type=='router'){
-      if(y.type!='internet'&&n.some(l=>byId(l.a==x.id?l.b:l.a).type!='internet'))return hint('Unser Router hat nur 2 Anschlüsse: einen fürs Internet und einen fürs Heimnetz. Zum Verteilen brauchst du einen Switch.','bad');
-    }else if(n.length>=T[x.type].port){
-      return hint(x.type=='ap'?'Der Access Point hat nur einen Anschluss, nämlich für das Kabel zum Netz.':x.type=='internet'?'Das Internet ist schon mit einem Router verbunden.':`${nm(x)} hat nur einen LAN-Anschluss. Ein Switch verteilt die Verbindung an mehrere Geräte.`,'bad');
+      const inet=n.filter(l=>other(l,x.id).type=='internet').length;
+      if(y.type=='internet'&&inet)return hint('Der Router ist schon mit dem Internet verbunden.','bad');
+      if(y.type!='internet'&&n.length-inet>=1)return hint('Unser Router hat nur 2 Anschlüsse: einen fürs Internet und einen fürs Heimnetz. Zum Verteilen brauchst du einen Switch.','bad');
+    }else if(n.length>=portsOf(x.type)){
+      return hint(x.type=='ap'?'Der Access Point hat nur einen Anschluss, nämlich für das Kabel zum Netz.':x.type=='switch'?`Der Switch hat nur ${portsOf('switch')} Anschlüsse, und alle sind belegt. Verbinde zwei Switches miteinander, dann hast du mehr Platz.`:x.type=='cloud'?'Die Cloud ist schon mit dem Internet verbunden.':`${nm(x)} hat nur einen LAN-Anschluss. Ein Switch verteilt die Verbindung an mehrere Geräte.`,'bad');
     }
   }
-  links.push({a:a.id,b:b.id});done=[];hint(`Kabel verlegt: ${nm(a)} ↔ ${nm(b)}.`,'good');
+  links.push({a:a.id,b:b.id,kind:'lan'});done=[];hint(`LAN-Kabel verlegt: ${nm(a)} ↔ ${nm(b)}.`,'good');
 }
 
-const fillOf=d=>d.type=='internet'?['#4fc1c6','#0b1433']:T[d.type].infra?['#f7e463','#0b1433']:['#eef2ff','#0b1433'];
+const fillOf=d=>['internet','cloud'].includes(d.type)?['#4fc1c6','#0b1433']:T[d.type].infra?['#f7e463','#0b1433']:['#eef2ff','#0b1433'];
 function drawBoard(){
   const L=LV[cur],b=$('board');
-  if(L.quiz){drawQuiz();return}
+  if(L.kind){b.className='board free';L.kind=='intro'?drawIntro():drawQuiz();return}
+  b.className='board';
   if(!$('svg')){b.innerHTML=`<svg id="svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bauplan"><g id="layer"></g><circle id="pk" r="13" fill="#e8452c" stroke="#fff" stroke-width="4" style="display:none"/></svg>`;bindSvg()}
   const g=net();let s='';
   for(const [x,y,w,h,n] of L.rooms)s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#3d5bb0" stroke-width="4"/><text x="${x+14}" y="${y+32}" fill="#7f93d6" font-size="24" font-weight="700" font-family="Red Hat Display, system-ui, sans-serif">${n}</text>`;
-  for(const d of devs)if(d.type=='ap'||d.type=='repeater'){const on=g.act.has(d.id);s+=`<circle cx="${d.x}" cy="${d.y}" r="${R}" fill="${on?'rgba(247,228,99,.07)':'rgba(232,69,44,.06)'}" stroke="${on?'#f7e463':'#e8452c'}" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="10 8"/>`;if(!on)s+=`<text x="${d.x}" y="${d.y+64}" text-anchor="middle" fill="#ff9c86" font-size="22" font-weight="700">kein Empfang</text>`}
-  links.forEach((l,i)=>{const a=byId(l.a),c=byId(l.b);s+=`<line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="#4fc1c6" stroke-width="7" stroke-linecap="round"/><line data-l="${i}" x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="transparent" stroke-width="30"/>`});
+  for(const d of devs)if(d.type=='ap'||d.type=='repeater'){const on=g.act.has(d.id);s+=`<circle cx="${d.x}" cy="${d.y}" r="${R}" fill="${on?'rgba(247,228,99,.07)':'rgba(232,69,44,.06)'}" stroke="${on?'#f7e463':'#e8452c'}" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="10 8"/>`;if(!on)s+=`<text x="${d.x}" y="${d.y+70}" text-anchor="middle" fill="#ff9c86" font-size="22" font-weight="700">kein Empfang</text>`}
+  links.forEach((l,i)=>{const a=byId(l.a),c=byId(l.b),col=WC[l.kind];
+    s+=`<line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`;
+    if(l.kind!='lan')s+=`<text x="${(a.x+c.x)/2+10}" y="${(a.y+c.y)/2-10}" fill="${col}" font-size="20" font-weight="700">${l.kind.toUpperCase()}</text>`;
+    s+=`<line data-l="${i}" x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="transparent" stroke-width="30"/>`});
   for(const [p,q] of g.wl){const a=byId(p),c=byId(q);s+=`<line x1="${a.x}" y1="${a.y}" x2="${c.x}" y2="${c.y}" stroke="#f7e463" stroke-width="3.5" stroke-dasharray="3 10" stroke-linecap="round"/>`}
-  for(const d of devs){const [f,t]=fillOf(d),sel=cableA&&cableA.id==d.id;
-    s+=`<g data-id="${d.id}" transform="translate(${d.x} ${d.y})" style="cursor:pointer"><rect x="-66" y="-48" width="132" height="96" rx="18" fill="${f}" stroke="${sel?'#e8452c':d.fixed?'#0b1433':'#7f93d6'}" stroke-width="${sel?6:2}"/><use href="#i-${d.type}" x="-20" y="-42" width="40" height="40" style="color:${t}"/><text y="32" text-anchor="middle" fill="${t}" font-size="${nm(d).length>9?18:22}" font-weight="700" font-family="Red Hat Text, system-ui, sans-serif">${esc(nm(d))}</text></g>`}
+  for(const d of devs){const [f,t]=fillOf(d),sel=cableA&&cableA.id==d.id,n=nm(d);
+    s+=`<g data-id="${d.id}" transform="translate(${d.x} ${d.y})" style="cursor:pointer"><rect x="-66" y="-48" width="132" height="96" rx="18" fill="${f}" stroke="${sel?'#e8452c':d.fixed&&!d.move?'#0b1433':'#7f93d6'}" stroke-width="${sel?6:2}"/><use href="#i-${d.type}" x="-20" y="-42" width="40" height="40" style="color:${t}"/><text y="32" text-anchor="middle" fill="${t}" font-size="${n.length>9?17:22}" font-weight="700" font-family="Red Hat Text, system-ui, sans-serif">${esc(n)}</text></g>`}
   $('layer').innerHTML=s;
 }
 function bindSvg(){
@@ -216,22 +383,25 @@ function bindSvg(){
       if(mode=='cable'){if(!cableA){cableA=d;hint(`${nm(d)} ausgewählt. Tippe jetzt das zweite Gerät an.`)}else if(cableA.id==d.id){cableA=null;hint('Abgebrochen.')}else{tryLink(cableA,d);cableA=null}renderAll();return}
       if(mode=='del'){if(d.fixed)hint(`${nm(d)} gehört zum Auftrag und bleibt stehen.`,'bad');else{devs=devs.filter(x=>x!==d);links=links.filter(l=>l.a!=d.id&&l.b!=d.id);left[d.type]++;done=[];hint(`${nm(d)} entfernt.`)}renderAll();return}
       drag={d,x0:p.x,y0:p.y,mv:false};svg.setPointerCapture(e.pointerId);return}
-    if(le&&mode=='del'){const l=links[+le.dataset.l];if(l.fixed)hint('Dieses Kabel gehört zum Auftrag und bleibt.','bad');else{links.splice(+le.dataset.l,1);done=[];hint('Kabel entfernt.')}renderAll();return}
-    if(mode=='place'&&pick&&left[pick]>0){const d={id:'u'+(++uid),type:pick,x:clamp(p.x,70,930),y:clamp(p.y,52,548)};devs.push(d);left[pick]--;done=[];info=d.type;
-      hint(`${T[pick].n} aufgestellt. Du kannst es mit dem Finger verschieben.`,'good');if(!left[pick]){mode=null;pick=null}renderAll()}
+    if(le){const i=+le.dataset.l,l=links[i];
+      if(mode=='del'){if(l.fixed)hint('Dieses Kabel gehört zum Auftrag und bleibt.','bad');else{links.splice(i,1);done=[];hint(`${CN[l.kind]} entfernt.`)}renderAll();return}
+      if(!mode){info='c:'+l.kind;hint(`${CN[l.kind]} zwischen ${nm(byId(l.a))} und ${nm(byId(l.b))}.`);renderSide();return}}
+    if(mode=='place'&&pick&&left[pick]>0){const same=devs.filter(x=>x.type==pick).length;
+      const d={id:'u'+(++uid),type:pick,x:clamp(p.x,70,930),y:clamp(p.y,52,548),name:T[pick].n+(same?' '+(same+1):'')};devs.push(d);left[pick]--;done=[];info=d.type;
+      hint(`${T[pick].n} aufgestellt. Du kannst es mit dem Finger verschieben.`,'good');mode=null;pick=null;renderAll()}
   });
   svg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);if(!drag.mv&&Math.hypot(p.x-drag.x0,p.y-drag.y0)<8)return;
-    if(drag.d.fixed)return;drag.mv=true;drag.d.x=clamp(p.x,70,930);drag.d.y=clamp(p.y,52,548);done=[];drawBoard()});
-  const up=()=>{if(!drag)return;if(!drag.mv){info=drag.d.type;renderSide()}else renderSide();drag=null};
+    if(drag.d.fixed&&!drag.d.move)return;drag.mv=true;drag.d.x=clamp(p.x,70,930);drag.d.y=clamp(p.y,52,548);done=[];drawBoard()});
+  const up=()=>{if(!drag)return;if(!drag.mv)info=drag.d.type;renderSide();drag=null};
   svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
 }
 
 function fly(pts){return new Promise(res=>{const pk=$('pk');pk.style.display='';const seg=[];let tot=0;
   for(let i=1;i<pts.length;i++){const l=dist(pts[i-1],pts[i]);seg.push(l);tot+=l}
-  const dur=RM?200:Math.max(700,tot/0.55);const t0=performance.now();
+  const dur=RM?200:Math.max(700,tot/0.6);const t0=performance.now();
   const step=now=>{let k=Math.min(1,(now-t0)/dur),d=k*tot,i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++}
     const a=pts[i],b=pts[i+1]||a,f=seg[i]?Math.min(1,d/seg[i]):1;pk.setAttribute('cx',a.x+(b.x-a.x)*f);pk.setAttribute('cy',a.y+(b.y-a.y)*f);
-    if(k<1)requestAnimationFrame(step);else{setTimeout(()=>{pk.style.display='none';res()},250)}};
+    if(k<1)requestAnimationFrame(step);else setTimeout(()=>{pk.style.display='none';res()},200)};
   requestAnimationFrame(step)})}
 
 async function send(){
@@ -243,32 +413,68 @@ async function send(){
     renderSide()}
   busy=false;
   if(!msg)return win();
-  fails++;hint(msg+(fails>=2?' '+L.tip:''),'bad');renderAll();
+  fails++;let txt=L.detective&&fails==1?'Mindestens ein Paket kommt nicht an. Werde zum Netzwerk-Detektiv: Tippe Geräte und Kabel an. Was fehlt, was ist falsch?':msg;
+  if(fails>=(L.detective?3:2))txt+=' '+L.tip;
+  hint(txt,'bad');renderAll();
 }
 function win(){won=true;const n=fails==0?3:fails<=2?2:1;stars[cur]=Math.max(stars[cur]||0,n);saveStars();hint('Geschafft! Alle Pakete sind angekommen.','good');renderAll()}
 
-function drawQuiz(){
-  const L=LV[cur],b=$('board');
-  if(won){b.innerHTML=`<div class="quiz"><p class="q">Alle Kabel richtig zugeordnet.</p></div>`;return}
-  const [q,a]=L.quiz[qi];const order=['lan','usb','hdmi'];const sh=order.map((c,i)=>order[(i+qi)%3]);
-  b.innerHTML=`<div class="quiz"><p class="q">${q}</p><div class="cables">${sh.map(c=>`<button data-c="${c}" class="${qans&&c==a?'ok':qans==c&&c!=a?'no':''}" aria-label="${qans?CN[c]:'Kabel'}">${plug(c)}<span>${qans?CN[c]:'&nbsp;'}</span></button>`).join('')}</div>${qans==a?'<button class="go" id="nx">Weiter</button>':''}</div>`;
-  b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{if(qans==a)return;const c=x.dataset.c;qans=c;
-    if(c==a)hint('Richtig! '+EXP[c],'good');else{fails++;hint(`Das ist ein ${CN[c]}. ${EXP[c]} Versuch es noch einmal.`,'bad')}drawQuiz();renderSide()});
-  const nx=$('nx');if(nx)nx.onclick=()=>{qi++;qans=null;if(qi>=L.quiz.length){win()}else{hint('Schau dir die Stecker genau an.');drawQuiz();renderSide()}};
-}
+function prepQ(){const it=run[qi];if(!it)return;qopts=shuffle(it.type=='cable'?['lan','usb','hdmi']:it.opts.slice());qans=null}
 function plug(c){
   const cab='<path d="M4 40h36" stroke="#a9b8e6" stroke-width="7" stroke-linecap="round"/>';
-  if(c=='lan')return `<svg viewBox="0 0 130 80">${cab}<rect x="38" y="24" width="56" height="32" rx="4" fill="#3b4fd8"/><rect x="92" y="26" width="22" height="28" rx="2" fill="#dfe6ff"/><rect x="96" y="16" width="14" height="10" rx="2" fill="#dfe6ff"/><path d="M96 33v14M101 33v14M106 33v14M111 33v14" stroke="#b08a20" stroke-width="2"/></svg>`;
-  if(c=='usb')return `<svg viewBox="0 0 130 80">${cab}<rect x="38" y="27" width="46" height="26" rx="8" fill="#eef2ff"/><rect x="82" y="32" width="30" height="16" rx="8" fill="#c7cede" stroke="#7a8399" stroke-width="2"/><rect x="88" y="38" width="18" height="4" rx="2" fill="#555d70"/></svg>`;
-  return `<svg viewBox="0 0 130 80">${cab}<rect x="38" y="24" width="44" height="32" rx="5" fill="#2c2f3a"/><path d="M82 30h34v12l-6 7H88l-6-7z" fill="#c7cede" stroke="#7a8399" stroke-width="2"/><rect x="88" y="35" width="22" height="5" fill="#555d70"/></svg>`;
+  if(c=='lan')return `<svg class="pl" viewBox="0 0 130 80" width="130" height="80">${cab}<rect x="38" y="24" width="56" height="32" rx="4" fill="#3b4fd8"/><rect x="92" y="26" width="22" height="28" rx="2" fill="#dfe6ff"/><rect x="96" y="16" width="14" height="10" rx="2" fill="#dfe6ff"/><path d="M96 33v14M101 33v14M106 33v14M111 33v14" stroke="#b08a20" stroke-width="2"/></svg>`;
+  if(c=='usb')return `<svg class="pl" viewBox="0 0 130 80" width="130" height="80">${cab}<rect x="38" y="27" width="46" height="26" rx="8" fill="#eef2ff"/><rect x="82" y="32" width="30" height="16" rx="8" fill="#c7cede" stroke="#7a8399" stroke-width="2"/><rect x="88" y="38" width="18" height="4" rx="2" fill="#555d70"/></svg>`;
+  return `<svg class="pl" viewBox="0 0 130 80" width="130" height="80">${cab}<rect x="38" y="24" width="44" height="32" rx="5" fill="#2c2f3a"/><path d="M82 30h34v12l-6 7H88l-6-7z" fill="#c7cede" stroke="#7a8399" stroke-width="2"/><rect x="88" y="35" width="22" height="5" fill="#555d70"/></svg>`;
+}
+const ansTxt=(it,o)=>it.type=='cable'?CN[o]:it.type=='device'?T[o].n:o;
+function optHTML(it,o,i,reveal){
+  if(it.type=='cable')return plug(o)+`<span>${reveal?CN[o]:'Kabel '+'ABC'[i]}</span>`;
+  if(it.type=='device')return `<svg class="ic"><use href="#i-${o}"/></svg><span>${T[o].n}</span>`;
+  return `<span>${esc(o)}</span>`;
+}
+function drawQuiz(){
+  const L=LV[cur],b=$('board'),test=L.kind=='test';
+  if(test&&!tstarted){
+    b.innerHTML=`<div class="quiz"><p class="qn">Abschlusstest</p><p class="q">${run.length} Fragen zu Rechnern und Netzen</p><p style="margin:0;color:var(--mut)">Du kannst jede Frage nur einmal beantworten. Dein Ergebnis siehst du am Ende.</p><label for="tn">Dein Name</label><input id="tn" maxlength="40" autocomplete="off" value="${esc(tname)}"><p class="err" id="terr"></p><button class="go" id="tgo" style="max-width:420px">Test starten</button></div>`;
+    const inp=$('tn');inp.oninput=()=>{$('terr').textContent=''};
+    $('tgo').onclick=()=>{const v=inp.value.trim();if(!v){$('terr').textContent='Gib zuerst deinen Namen ein.';inp.focus();return}tname=v;tstarted=true;hint('Lies jede Frage genau. Tippe eine Antwort an und dann auf „Antwort speichern“.');renderAll()};
+    return}
+  if(won&&test){drawResult();return}
+  if(won){b.innerHTML=`<div class="quiz"><p class="q">Alle Fragen richtig beantwortet!</p><p style="margin:0;color:var(--mut)">Rechts siehst du, was du gelernt hast.</p></div>`;return}
+  const it=run[qi],okAns=!test&&qans==it.a;
+  b.innerHTML=`<div class="quiz"><p class="qn">Frage ${qi+1} von ${run.length}</p><p class="q">${esc(it.q)}</p><div class="opts ${it.type}">${qopts.map((o,i)=>{
+    const c=test?(qans==o?'sel':''):(qans!=null&&o==it.a&&okAns?'ok':qans==o&&o!=it.a?'no':'');
+    return `<button class="opt ${c}" data-o="${i}">${optHTML(it,o,i,!test&&qans!=null)}</button>`}).join('')}</div>
+    ${okAns?'<button class="go" id="nx">Weiter</button>':''}${test&&qans!=null?'<button class="go" id="sv">Antwort speichern</button>':''}</div>`;
+  b.querySelectorAll('[data-o]').forEach(x=>x.onclick=()=>{const o=qopts[+x.dataset.o];
+    if(test){qans=o;drawQuiz();return}
+    if(okAns)return;qans=o;
+    if(o==it.a)hint('Richtig! '+(it.type=='cable'?EXP[o]:it.type=='device'?`${T[o].n}: ${T[o].d}`:''),'good');
+    else{fails++;hint(it.type=='cable'?`Das ist ein ${CN[o]}. ${EXP[o]} Versuch es noch einmal.`:it.type=='device'?`Nicht ganz. ${T[o].n}: ${T[o].d} Versuch es noch einmal.`:'Nicht ganz. Versuch es noch einmal.','bad')}
+    drawQuiz();renderSide()});
+  const nx=$('nx');if(nx)nx.onclick=()=>{qi++;if(qi>=run.length){won=true;const n=fails==0?3:fails<=2?2:1;stars[cur]=Math.max(stars[cur]||0,n);saveStars();hint('Geschafft!','good');renderAll()}else{prepQ();hint('Schau genau hin und tippe auf deine Antwort.');drawQuiz();renderSide()}};
+  const sv=$('sv');if(sv)sv.onclick=()=>{qres.push({it,given:qans,ok:qans==it.a});qi++;
+    if(qi>=run.length){won=true;try{attempt=+(localStorage.getItem('nw-test')||0)+1;localStorage.setItem('nw-test',attempt)}catch(e){attempt=1}
+      const pct=qres.filter(r=>r.ok).length/run.length;stars[cur]=Math.max(stars[cur]||0,pct>=.9?3:pct>=.7?2:pct>=.5?1:0);saveStars();hint('Test beendet. Mach einen Screenshot von deinem Ergebnis.','good');renderAll()}
+    else{prepQ();drawQuiz();renderSide()}};
+}
+function drawResult(){
+  const n=run.length,pts=qres.filter(r=>r.ok).length,pct=Math.round(pts/n*100),wrong=qres.filter(r=>!r.ok);
+  const v=pct>=90?'Super! Du kennst dich mit Netzwerken richtig gut aus.':pct>=70?'Gut gemacht! Ein paar Dinge kannst du noch üben.':pct>=50?'Du weißt schon einiges. Schau dir unten deine Fehler an.':'Übe die Level noch einmal und versuch es dann wieder.';
+  $('board').innerHTML=`<div class="res"><p class="qn">Ergebnis Abschlusstest · Rechner und Netze</p><p class="q">${esc(tname)}</p><p style="margin:4px 0;color:var(--mut)">${new Date().toLocaleDateString('de-DE')} · Versuch ${attempt}</p>
+   <div class="score">${pts} von ${n} Punkten</div><div class="bar"><i style="width:${pct}%"></i></div><p>${pct} % · ${v}</p>
+   ${wrong.length?`<h2>Das solltest du wiederholen</h2><ul>${wrong.map(r=>`<li><b>${esc(r.it.q)}</b><br>Richtig wäre: ${esc(ansTxt(r.it,r.it.a))}</li>`).join('')}</ul>`:'<p><b>Alles richtig!</b></p>'}
+   <p style="color:var(--mut);font-size:15px">Mach einen Screenshot von diesem Ergebnis und gib ihn bei deiner Lehrkraft ab.</p></div>`;
 }
 
-function renderLv(){$('lv').innerHTML=LV.map((l,i)=>`<button data-i="${i}" class="${i==cur?'on':''}">Level ${i+1}<small>${l.k} ${'★'.repeat(stars[i]||0)}</small></button>`).join('');
-  $('lv').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!busy)load(+b.dataset.i)})}
+function renderLv(){$('lv').innerHTML=LV.map((l,i)=>`<button data-i="${i}" class="${i==cur?'on':''} ${l.kind=='test'||l.kind=='intro'?'test':''}" aria-label="${l.kind=='intro'?'Einführung':l.kind=='test'?'Abschlusstest':'Level '+i+': '+l.k}">${l.kind=='test'?'Test':l.kind=='intro'?'Intro':i}<small>${'★'.repeat(stars[i]||0)}</small></button>`).join('');
+  $('lv').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!busy)load(+b.dataset.i)});
+  $('lname').textContent=(LV[cur].kind?(LV[cur].kind=='quiz'?'Level '+cur+' · ':''):'Level '+cur+' · ')+LV[cur].k}
 function renderPal(){
   const L=LV[cur],p=$('pal');
-  if(L.quiz){p.innerHTML='<h2>Geräte</h2><p>In diesem Level brauchst du keine Geräte, nur deine Augen.</p>';return}
-  p.innerHTML='<h2>Geräte</h2>'+Object.keys(left).map(t=>`<button data-t="${t}" class="${mode=='place'&&pick==t?'on':''}"><svg><use href="#i-${t}"/></svg>${T[t].n}<span class="cnt">${left[t]}×</span></button>`).join('')+
+  if(L.kind){p.innerHTML=`<h2>Geräte</h2><p>${L.kind=='intro'?'Hier lernst du alle Geräte kennen, die du später einbaust.':L.kind=='test'?'Im Test gibt es keine Hilfen. Du schaffst das!':'In diesem Level brauchst du keine Geräte, nur deine Augen.'}</p>`;return}
+  const keys=Object.keys(left);
+  p.innerHTML=(keys.length?'<h2>Geräte</h2>'+keys.map(t=>`<button data-t="${t}" class="${mode=='place'&&pick==t?'on':''}"><svg><use href="#i-${t}"/></svg>${T[t].n}<span class="cnt">${left[t]}×</span></button>`).join(''):'<h2>Geräte</h2><p>Keine neuen Geräte. Repariere das Netz mit Kabeln.</p>')+
    `<h2>Werkzeuge</h2><button data-m="cable" class="${mode=='cable'?'on':''}"><svg><use href="#i-cable"/></svg>Kabel ziehen</button><button data-m="del" class="${mode=='del'?'on':''}"><svg><use href="#i-trash"/></svg>Löschen</button><button data-m="reset"><svg><use href="#i-reset"/></svg>Neu starten</button>`;
   p.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(busy||won)return;const t=b.dataset.t;cableA=null;info=t;
     if(!left[t]){hint(`Du hast keinen ${T[t].n} mehr übrig.`,'bad')}else if(mode=='place'&&pick==t){mode=null;pick=null;hint('')}else{mode='place';pick=t;hint(`Tippe auf den Plan, wo der ${T[t].n} stehen soll.`)}renderAll()});
@@ -276,16 +482,19 @@ function renderPal(){
     mode=mode==m?null:m;hint(mode=='cable'?'Tippe nacheinander zwei Geräte an. Sie werden mit einem LAN-Kabel verbunden.':mode=='del'?'Tippe ein Gerät oder Kabel an, um es zu entfernen.':'');renderAll()});
 }
 function renderSide(){
-  const L=LV[cur];let s=`<div class="task"><b>Auftrag</b>${L.story}</div>`;
-  if(L.quiz){s+=`<h2>Fortschritt</h2><ul class="t">${L.quiz.map((q,i)=>`<li><span class="st ${i<qi||(won)?'ok':''}">${i<qi||won?'✓':''}</span>Frage ${i+1}</li>`).join('')}</ul>`}
-  else{s+=`<h2>Pakete, die ankommen sollen</h2><ul class="t">${L.tasks.map(([a,b],i)=>`<li><span class="st ${done[i]===true?'ok':done[i]===false?'no':''}">${done[i]===true?'✓':done[i]===false?'✗':''}</span>${esc(nm(byId(a)))} → ${esc(nm(byId(b)))}</li>`).join('')}</ul>
+  const L=LV[cur];let s=`<div class="task"><b>${L.kind=='test'?'Abschlusstest':'Auftrag'}</b>${L.story}</div>`;
+  if(L.kind=='intro')s+=`<h2>Folien</h2><ul class="sl">${SL.map((x,i)=>`<li><button data-s="${i}" class="${i==si?'on':''}">${i+1}. ${x.t}</button></li>`).join('')}</ul>`;
+  else if(L.kind=='quiz')s+=`<h2>Fortschritt</h2><ul class="t">${run.map((q,i)=>`<li><span class="st ${i<qi||won?'ok':''}">${i<qi||won?'✓':''}</span>Frage ${i+1}</li>`).join('')}</ul>`;
+  else if(L.kind=='test'){if(tstarted)s+=`<h2>Fortschritt</h2><ul class="t">${run.map((q,i)=>`<li><span class="st ${i<qres.length?'done':''}"></span>Frage ${i+1}</li>`).join('')}</ul>`}
+  else{s+=`<h2>Pakete, die ankommen sollen</h2><ul class="t">${L.tasks.map(([a,b,lab],i)=>`<li><span class="st ${done[i]===true?'ok':done[i]===false?'no':''}">${done[i]===true?'✓':done[i]===false?'✗':''}</span>${esc(lab||nm(byId(a))+' → '+nm(byId(b)))}</li>`).join('')}</ul>
     <button class="go" id="send">${busy?'Pakete unterwegs …':'Pakete losschicken'}</button>`;
-    if(info)s+=`<div class="info"><b>${T[info].n}:</b> ${T[info].d}</div>`;else s+=`<div class="info">Tippe ein Gerät an, dann steht hier, was es macht.</div>`}
-  if(won){const n=stars[cur]||0;s+=`<div class="win"><div class="stars" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><b>Das hast du gelernt:</b><ul>${L.learn.map(x=>`<li>${x}</li>`).join('')}</ul>${cur<LV.length-1?'<button class="go" id="next">Nächstes Level</button>':'<b>Alle Level geschafft. Stark!</b>'}</div>`}
+    s+=info?`<div class="info">${info.startsWith('c:')?`<b>${CN[info.slice(2)]}:</b> ${EXP[info.slice(2)]}`:`<b>${T[info].n}:</b> ${T[info].d}`}</div>`:`<div class="info">Tippe ein Gerät oder Kabel an, dann steht hier, was es macht.</div>`}
+  if(won&&L.kind!='test'){const n=stars[cur]||0;s+=`<div class="win"><div class="stars" aria-label="${n} von 3 Sternen">${'★'.repeat(n)}${'☆'.repeat(3-n)}</div><b>Das hast du gelernt:</b><ul>${L.learn.map(x=>`<li>${x}</li>`).join('')}</ul><button class="go" id="next">${LV[cur+1].kind=='test'?'Zum Abschlusstest':'Nächstes Level'}</button></div>`}
   $('side').innerHTML=s;
+  $('side').querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>goSlide(+x.dataset.s));
   const sb=$('send');if(sb)sb.onclick=send;const nb=$('next');if(nb)nb.onclick=()=>load(cur+1);
 }
-function renderAll(){if(LV[cur].quiz)$('board').innerHTML='';renderLv();renderPal();drawBoard();renderSide()}
+function renderAll(){renderLv();renderPal();drawBoard();renderSide()}
 load(0);
 }
 </script>
